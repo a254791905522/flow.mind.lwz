@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Guide — FlowMind: Smart Pipe Adventure</title>
+    <meta name="description" content="Privacy guide for FlowMind: Smart Pipe Adventure. The puzzle keeps play on your device and the App Store label states that the app does not collect data.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sea: #042228;
+            --sea-deep: #021418;
+            --foam: #f3fdff;
+            --ink: #e7f8fb;
+            --muted: #b7d5db;
+            --water: #3ad7ff;
+            --lava: #ff6a3d;
+            --slime: #c6f25a;
+            --energy: #ffe14d;
+            --card: rgba(6, 40, 48, 0.78);
+            --line: rgba(125, 226, 240, 0.28);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(ellipse 48% 36% at 100% 0%, rgba(255, 225, 77, 0.14), transparent 55%),
+                radial-gradient(ellipse 46% 40% at 0% 20%, rgba(58, 215, 255, 0.18), transparent 58%),
+                radial-gradient(ellipse 40% 36% at 90% 100%, rgba(255, 106, 61, 0.12), transparent 50%),
+                linear-gradient(180deg, var(--sea-deep), var(--sea) 42%, #06343c);
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        a { color: var(--water); }
+
+        .shell {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 22px 20px 72px;
+        }
+
+        header.bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 8px 4px 22px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .brand-mark { width: 46px; height: 46px; flex: none; }
+
+        .brand-name {
+            font-family: "Baloo 2", sans-serif;
+            font-weight: 800;
+            font-size: 1.35rem;
+            letter-spacing: 0.04em;
+            line-height: 1;
+        }
+
+        .brand-name span { color: var(--water); }
+
+        .bar nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--muted);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 8px 14px;
+            background: rgba(4, 28, 34, 0.45);
+        }
+
+        .bar nav a:hover { color: var(--foam); border-color: var(--water); }
+
+        .mast {
+            border-radius: 28px;
+            padding: 28px 28px 24px;
+            margin-bottom: 26px;
+            background:
+                linear-gradient(135deg, rgba(58, 215, 255, 0.16), rgba(198, 242, 90, 0.08) 50%, rgba(255, 106, 61, 0.1));
+            border: 1px solid var(--line);
+        }
+
+        .mast p.eyebrow {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--slime);
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-family: "Baloo 2", sans-serif;
+            font-weight: 800;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            line-height: 1.05;
+            margin-bottom: 10px;
+        }
+
+        .mast .summary {
+            color: var(--muted);
+            max-width: 40rem;
+        }
+
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .pill {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: rgba(4, 24, 30, 0.55);
+            border: 1px solid var(--line);
+            color: #d7f4f8;
+        }
+
+        .stream {
+            position: relative;
+            margin-left: 8px;
+            padding-left: 28px;
+        }
+
+        .stream::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 12px;
+            bottom: 12px;
+            width: 8px;
+            border-radius: 99px;
+            background: linear-gradient(180deg, var(--water), var(--slime) 42%, var(--energy) 70%, var(--lava));
+        }
+
+        article.joint {
+            position: relative;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 20px 22px 18px;
+            margin: 0 0 14px;
+        }
+
+        article.joint::before {
+            content: "";
+            position: absolute;
+            left: -32px;
+            top: 24px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--sea-deep);
+            border: 4px solid var(--water);
+            box-shadow: 0 0 0 4px rgba(58, 215, 255, 0.12);
+        }
+
+        article.joint h2 {
+            font-family: "Baloo 2", sans-serif;
+            font-size: 1.28rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        article.joint p { color: var(--muted); margin-bottom: 10px; }
+        article.joint p:last-child { margin-bottom: 0; }
+
+        article.joint strong { color: var(--foam); font-weight: 700; }
+
+        article.joint ul {
+            list-style: none;
+            margin: 8px 0 10px;
+        }
+
+        article.joint li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 8px;
+            color: var(--muted);
+        }
+
+        article.joint li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.62em;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            background: var(--energy);
+            transform: rotate(45deg);
+        }
+
+        .callout {
+            margin-top: 8px;
+            border-radius: 16px;
+            padding: 14px 16px;
+            background: rgba(58, 215, 255, 0.08);
+            border: 1px dashed rgba(58, 215, 255, 0.45);
+            color: #d5f6fb;
+        }
+
+        .back {
+            display: inline-flex;
+            margin-top: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            color: #06303a;
+            background: linear-gradient(180deg, #f7feff, #d7f7ff);
+            padding: 12px 16px;
+            border-radius: 14px;
+        }
+
+        footer {
+            margin-top: 22px;
+            color: #8eb8c0;
+            font-size: 0.86rem;
+        }
+
+        @media (max-width: 640px) {
+            .mast, article.joint { padding: 18px 16px; }
+            .stream { margin-left: 0; padding-left: 22px; }
+            article.joint::before { left: -26px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <header class="bar">
+            <a class="brand" href="index.html" aria-label="FlowMind home">
+                <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="4" y="4" width="56" height="56" rx="16" fill="#0b3e48"/>
+                    <path d="M16 22h14a8 8 0 0 1 8 8v4" fill="none" stroke="#3ad7ff" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M22 46h18a8 8 0 0 0 8-8v-6" fill="none" stroke="#c6f25a" stroke-width="7" stroke-linecap="round"/>
+                    <circle cx="46" cy="20" r="5" fill="#ffe14d"/>
+                </svg>
+                <div class="brand-name">FLOW<span>MIND</span></div>
+            </a>
+            <nav>
+                <a href="index.html">The game</a>
+            </nav>
+        </header>
+
+        <header class="mast">
+            <p class="eyebrow">On-device puzzle privacy</p>
+            <h1>Privacy guide for FlowMind</h1>
+            <p class="summary">This guide explains how FlowMind: Smart Pipe Adventure treats information while you play a memory pipe puzzle on iPhone or iPad. It is written for this game only.</p>
+            <div class="meta-row">
+                <span class="pill">Effective November 30, 2026</span>
+                <span class="pill">App Store label: Data Not Collected</span>
+                <span class="pill">No account required</span>
+            </div>
+        </header>
+
+        <div class="stream">
+            <article class="joint">
+                <h2>1. What this page covers</h2>
+                <p>FlowMind is a single-player puzzle published for Apple devices. You look at a pipe board, remember the route after pieces hide, rotate tiles, and send a liquid to the finish. This page describes that experience. It does not describe other apps, websites, or products.</p>
+                <p>The public App Store listing is the reference for the privacy label summarized here. If that label changes, this guide should be read together with the updated store page.</p>
+            </article>
+
+            <article class="joint">
+                <h2>2. Play stays on the handset</h2>
+                <p>FlowMind does not ask you to create a player name, sign in, or join a network of other players. Cleared levels, hint availability, streaks, and settings such as sound are kept locally so a campaign can continue after you leave a session.</p>
+                <p>That local save exists so the puzzle can resume. It is not a profile that the game asks you to publish.</p>
+            </article>
+
+            <article class="joint">
+                <h2>3. The store privacy label</h2>
+                <p>On the App Store, FlowMind is listed under <strong>Data Not Collected</strong>. The publisher indicates that the app does not collect data from players for the practices Apple describes in the App Privacy section.</p>
+                <div class="callout">In plain language: the game is not built to upload your puzzle activity, contacts, photos, or location to the publisher for analytics or advertising.</div>
+            </article>
+
+            <article class="joint">
+                <h2>4. Information the puzzle uses while you play</h2>
+                <p>A level only needs the state of the board in front of you:</p>
+                <ul>
+                    <li>Which pipes you rotate, and whether the path connects inlet to outlet.</li>
+                    <li>Which liquid the level uses — water, lava, slime, or energy — so the board can draw the right flow.</li>
+                    <li>Campaign progress across the set of levels, stored on the device.</li>
+                    <li>Optional presentation choices, such as audio, kept with the app’s local data.</li>
+                </ul>
+                <p>None of those items is described here as being sold, used to target ads, or combined with an account, because the game does not offer those features.</p>
+            </article>
+
+            <article class="joint">
+                <h2>5. Hints, streaks, and optional tilt</h2>
+                <p><strong>Recall Pulse</strong> and <strong>Echo Scan</strong> are hint tools inside a level. They reveal a little of the hidden route so you can continue. Using a hint changes that level’s local state. It is not sent as a message about you.</p>
+                <p><strong>Flow Resonance</strong> tracks careful connections and memory streaks on the device so the game can grant a boost. The streak is a gameplay counter, not an identity record.</p>
+                <p><strong>Tilt Flow</strong> is optional. If you turn it on, the puzzle may read device motion while a level is open so the liquid can react to movement. If you leave it off, the board plays without that input. The App Store label states that the app does not collect data, and this guide does not describe tilt readings as being stored as a movement history or transmitted to the publisher.</p>
+            </article>
+
+            <article class="joint">
+                <h2>6. Features this game leaves out</h2>
+                <ul>
+                    <li>No registration, social login, or friend list.</li>
+                    <li>No player chat, public leaderboard tied to a name, or photo sharing.</li>
+                    <li>No advertising placement described as part of FlowMind, and no sale of personal information.</li>
+                    <li>No request for contacts, camera, microphone, or precise location in order to solve a pipe board.</li>
+                </ul>
+                <p>If a later version adds online play or any practice that collects data, this guide will be replaced so the new behavior is described before you are asked to rely on the old one.</p>
+            </article>
+
+            <article class="joint">
+                <h2>7. Apple handles the store, not the pipes</h2>
+                <p>You download and update FlowMind through the App Store. Apple processes Apple ID, device, and payment information under Apple’s own terms. FlowMind does not receive your Apple ID password or payment card number.</p>
+                <p>System permissions remain under your control in iOS Settings. Family purchase rules, if you use them, are Apple features and follow Apple’s settings.</p>
+            </article>
+
+            <article class="joint">
+                <h2>8. Younger players</h2>
+                <p>The App Store age rating for FlowMind is <strong>4+</strong>. The game is a logic and memory puzzle. It does not include open chat or an account that a child would fill in.</p>
+                <p>Parents and guardians can decide whether the app is installed by using Screen Time, Ask to Buy, and Family Sharing. Because the published privacy label says data is not collected, the publisher does not keep a separate child profile on a server for this title.</p>
+            </article>
+
+            <article class="joint">
+                <h2>9. How long local data remains</h2>
+                <p>Progress and settings remain in the app’s storage on that device until you delete FlowMind, erase the device, or use any in-game reset the current version provides. Removing the app lets iOS delete the app’s sandbox data with it.</p>
+                <p>There is no publisher account to close, because the game does not create one.</p>
+            </article>
+
+            <article class="joint">
+                <h2>10. Choices on your side</h2>
+                <ul>
+                    <li>Play the full memory campaign without signing up.</li>
+                    <li>Keep Tilt Flow disabled if you do not want motion used during a level.</li>
+                    <li>Delete the app when you want local progress removed from the device.</li>
+                    <li>Use Apple’s privacy and purchase controls for anything that happens in the App Store itself.</li>
+                </ul>
+            </article>
+
+            <article class="joint">
+                <h2>11. Privacy questions</h2>
+                <p>Questions about this game can be sent through the App Store product page, using the contact option Apple provides for the app. This page does not publish a personal email address, phone number, or a separate website.</p>
+                <p>Product page: <a href="https://apps.apple.com/us/app/flowmind-smart-pipe-adventure/id6763899210?uo=4">FlowMind: Smart Pipe Adventure on the App Store</a>.</p>
+            </article>
+
+            <article class="joint">
+                <h2>12. When this guide changes</h2>
+                <p>The date in the banner is the date of this version. A new date means the text was revised to match the game or its store disclosure. Check this page after an app update if you want the current wording. Playing a version that shipped with a newer guide means that newer guide is the one that describes that version.</p>
+            </article>
+        </div>
+
+        <a class="back" href="index.html">Back to FlowMind</a>
+        <footer>FlowMind: Smart Pipe Adventure · Privacy guide · November 30, 2026</footer>
+    </div>
+</body>
+</html>
